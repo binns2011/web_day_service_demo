@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --color-warn: var(--warn);
+    --color-warn-foreground: var(--warn-foreground);
+    --color-ok: var(--ok);
+    --color-ok-foreground: var(--ok-foreground);
+    --color-memo: var(--memo);
+    --color-memo-foreground: var(--memo-foreground);
+    --color-off: var(--off);
+    --color-off-foreground: var(--off-foreground);
+    --color-weekend: var(--weekend);
+    --font-heading: var(--font-sans);
+    --font-sans: "Hiragino Sans", "BIZ UDPGothic", "Noto Sans JP", sans-serif;
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* 4画面で共通の色と文字の大きさは、ここだけで決める */
+:root {
+    --background: #f1f4f3;
+    --foreground: #17231f;
+    --card: #ffffff;
+    --card-foreground: #17231f;
+    --popover: #ffffff;
+    --popover-foreground: #17231f;
+    --primary: #0b6250;
+    --primary-foreground: #ffffff;
+    --secondary: #dcefe9;
+    --secondary-foreground: #0b4f41;
+    --muted: #e7ecea;
+    --muted-foreground: #50605a;
+    --accent: #dcefe9;
+    --accent-foreground: #0b4f41;
+    --destructive: #a11d2b;
+    --border: #c5d0cb;
+    --input: #aebcb6;
+    --ring: #d9901a;
+    --radius: 0.625rem;
+    /* 記録の色：まだ直していない・直した・記録だけ・休みや注意 */
+    --warn: #ffe0b5;
+    --warn-foreground: #6e2f00;
+    --ok: #c6e6db;
+    --ok-foreground: #064537;
+    --memo: #e6e3ee;
+    --memo-foreground: #3b3052;
+    --off: #fde3e4;
+    --off-foreground: #a11d2b;
+    /* 1か月の表の、土曜と日曜の列 */
+    --weekend: #e3e9f3;
+}
+/* 文字もボタンも rem で決まるので、ここを変えると全体の大きさが変わる */
+html { font-size: 17px; }
+html[data-device="phone"] { font-size: 18px; }
+
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+}
+
+/* 押したらすぐ反応する。スマホで Web ページらしく見える動きを消す */
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent; /* 押したときの灰色の光。下の :active で代わりを出す */
+    -webkit-text-size-adjust: 100%;
+  }
+  html[data-device="phone"], html[data-device="phone"] body { overscroll-behavior-y: none; } /* 引っ張って再読み込みになるのを防ぐ（横は止めない。止めると、2本指で横に払って「戻る」が効かない） */
+  button, a {
+    touch-action: manipulation; /* 2回押しの拡大を待たない */
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  button:not(:disabled):active { filter: brightness(0.92); }
+}
