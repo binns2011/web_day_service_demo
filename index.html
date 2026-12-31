@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>デイサービスのアプリ（試作）</title>
+<style>
+:root{--ink:#1d2a26;--sub:#52605b;--line:#cfd8d4;--app:#0b6b4f;--app-l:#e3f1ec}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font:18px/1.5 "BIZ UDPGothic","Hiragino Sans","Meiryo",sans-serif;color:var(--ink);background:#fff}
+header{background:var(--app);color:#fff;padding:36px 16px 28px}
+header h1,main{max-width:900px;margin:0 auto}
+h1{font-size:30px;line-height:1.4}
+main{padding:24px 16px 60px}
+h2{font-size:17px;color:var(--sub);margin:28px 0 10px}
+ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+a{display:flex;flex-direction:column;gap:4px;height:100%;min-height:96px;padding:16px 18px;border-radius:14px;background:var(--app-l);color:var(--ink);text-decoration:none;box-shadow:inset 0 0 0 2px transparent;-webkit-tap-highlight-color:transparent}
+a b{font-size:20px;line-height:1.35;color:var(--app)}
+a small{font-size:14px;color:var(--sub)}
+a:focus-visible{outline:3px solid var(--app);outline-offset:2px}
+@media(hover:hover){a:hover{box-shadow:inset 0 0 0 2px var(--app)}}
+</style></head><body>
+<header><h1>デイサービスのアプリ（試作）</h1></header>
+<main>
+<h2>段階 1　記入する</h2>
+<ul>
+<li><a href="visit_memo/index.html"><b>実績の記録</b><small>スマホ・パソコン</small></a></li>
+<li><a href="visit_memo/changes.html"><b>変更点</b><small>パソコン・見るだけ</small></a></li>
+</ul>
+<h2>段階 2　編集する</h2>
+<ul>
+<li><a href="visit_memo/edit.html"><b>実績の編集</b><small>パソコン</small></a></li>
+</ul>
+<h2>段階 3　利用者への請求</h2>
+<ul>
+<li><a href="visit_memo/invoice.html"><b>利用者への請求</b><small>パソコン</small></a></li>
+</ul>
+<h2>段階 4　国保連への請求</h2>
+<ul>
+<li><a href="visit_memo/bill.html"><b>国保連への請求</b><small>パソコン</small></a></li>
+</ul>
+</main></body></html>
