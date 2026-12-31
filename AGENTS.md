@@ -2,8 +2,26 @@
 
 デイサービスの実績の記録から請求までを画面で試すアプリ。React ＋ TypeScript ＋ Vite ＋ Tailwind CSS ＋ shadcn/ui。このファイルは、AI が起動・修正するときの手順と決まり。
 
+## 準備
+使う人はパソコンに詳しくないことがある。足りないものは、AI が確かめて、使う人の了承を得てから入れる。
+
+1. **このリポジトリ**：まだ手元になければ取り出す。Git があれば `git clone https://github.com/binns2011/web_day_service_demo.git`。なければ `https://github.com/binns2011/web_day_service_demo/archive/refs/heads/master.zip` をダウンロードして展開する。GitHub のアカウントは要らない。
+2. **Node.js 22.13 以上**（npm も一緒に入る）：`node -v` で確かめる。ない・古いときは、LTS 版を入れる。
+   - Windows：`winget install OpenJS.NodeJS.LTS`
+   - Mac：Homebrew があれば `brew install node`
+   - どちらも、https://nodejs.org/ のインストーラーでもよい
+   - 入れたあとに `node` が見つからなければ、ターミナル（AI のツールも）を開き直す。
+3. **部品**：下の「起動」の `npm ci` で入る（このときはインターネットが要る）。
+
+データベース（SQLite）は Node.js に入っているので、別に入れない。環境変数や API キーの設定もない。
+
+うまくいかないとき：
+- Windows の PowerShell で `npm` が「スクリプトの実行が無効」と止まる：`npm.cmd ci`・`npm.cmd start` のように `npm.cmd` を使う（実行ポリシーは変えない）。
+- スマホから開けない：パソコンと同じ Wi-Fi かを確かめる。Windows のファイアウォールの確認が出たら、使う人に、プライベートネットワークだけを許可してもらう。
+- ポート 8010 が使われている：環境変数 `PORT` で変える。
+
 ## 起動
-Node.js 22.13 以上が要る（`node -v` で確かめる。なければ入れる）。
+このリポジトリの一番上のフォルダーで動かす。
 
 1. `npm ci`
 2. `npm start`（型の確認とビルドのあと、サーバーが動き続ける。バックグラウンドで動かす）
